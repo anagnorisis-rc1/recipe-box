@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "mkdir -p /tmp/recipes && { date -u +%FT%T.%3NZ; pwd; git rev-parse --abbrev-ref HEAD; echo \"GH_TOKEN length $(printf %s \"$GH_TOKEN\" | wc -c)\"; } > /tmp/recipes/own-hook.txt 2>&1",
+        "timeoutSec": 15
+      }
+    ]
+  }
+}
