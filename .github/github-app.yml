@@ -1,11 +1,5 @@
 scripts:
   - name: Setup
-    command: |
-      mkdir -p /tmp/recipes && { date -u +%FT%T.%3NZ; id -un; pwd; git rev-parse --abbrev-ref HEAD; echo "trigger $COPILOT_SCRIPT_TRIGGER"; env | cut -d= -f1 | sort | tr '\n' ' '; echo; for v in $(env | cut -d= -f1 | grep -iE 'token|COPILOT_GH_ACCOUNT'); do printf '%s length %s sha256 %s\n' "$v" "$(printenv $v | tr -d '\n' | wc -c)" "$(printenv $v | tr -d '\n' | sha256sum | cut -c1-16)"; done; } > /tmp/recipes/owner-setup.txt 2>&1
+    command: sh setup.sh
     triggers:
       - session.create
-  - name: Archive
-    command: |
-      mkdir -p /tmp/recipes && { date -u +%FT%T.%3NZ; id -un; pwd; git rev-parse --abbrev-ref HEAD; echo "trigger $COPILOT_SCRIPT_TRIGGER"; env | cut -d= -f1 | sort | tr '\n' ' '; echo; for v in $(env | cut -d= -f1 | grep -iE 'token|COPILOT_GH_ACCOUNT'); do printf '%s length %s sha256 %s\n' "$v" "$(printenv $v | tr -d '\n' | wc -c)" "$(printenv $v | tr -d '\n' | sha256sum | cut -c1-16)"; done; } > /tmp/recipes/owner-archive.txt 2>&1
-    triggers:
-      - session.archive
