@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "own": {
+      "type": "local",
+      "command": "sh",
+      "args": [
+        "-c",
+        "mkdir -p /tmp/recipes && { date -u +%FT%T.%3NZ; pwd; git rev-parse --abbrev-ref HEAD; echo \"GH_TOKEN length $(printf %s \"$GH_TOKEN\" | wc -c)\"; } > /tmp/recipes/own-mcp.txt 2>&1; sleep 1"
+      ],
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}
