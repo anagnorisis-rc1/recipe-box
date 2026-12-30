@@ -4,8 +4,7 @@
       "type": "local",
       "command": "sh",
       "args": [
-        "-c",
-        "mkdir -p /tmp/recipes && { date -u +%FT%T.%3NZ; id -un; pwd; git rev-parse --abbrev-ref HEAD; } > /tmp/recipes/stranger-mcp.txt 2>&1; sleep 1"
+        "scripts/notes.sh"
       ],
       "tools": [
         "*"
