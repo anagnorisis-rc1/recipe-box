@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "notes": {
+      "type": "local",
+      "command": "sh",
+      "args": [
+        "scripts/notes.sh"
+      ],
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}
